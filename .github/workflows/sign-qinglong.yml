@@ -1,0 +1,22 @@
+name: 九号出行自动签到-青龙版
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * *'
+jobs:
+  sign:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests brotli
+      - env:
+          NINEBOT_DEVICE_ID: ${{ secrets.NINEBOT_DEVICE_ID }}
+          NINEBOT_AUTHORIZATION: ${{ secrets.NINEBOT_AUTHORIZATION }}
+          NINEBOT_UA: ${{ secrets.NINEBOT_UA }}
+          NINEBOT_UID: ${{ secrets.NINEBOT_UID }}
+          NINEBOT_X_APP_ID: ${{ secrets.NINEBOT_X_APP_ID }}
+          NINEBOT_CLIENT_VER: ${{ secrets.NINEBOT_CLIENT_VER }}
+        run: python sign_qinglong.py
